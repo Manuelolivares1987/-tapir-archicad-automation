@@ -1,0 +1,7 @@
+/* *****************************************************************************
+// Resource description for the Element Test Add-On
+// ****************************************************************************/
+
+#include "Element_TestFix.grc.rc2"
+
+1	ICON	LOADONCALL MOVEABLE IMPURE  ACAP.ico

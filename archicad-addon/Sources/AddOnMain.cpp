@@ -17,6 +17,13 @@
 #include "ElementCommands.hpp"
 #include "ElementGDLParameterCommands.hpp"
 #include "ElementCreationCommands.hpp"
+#include "CreateWallsCommand.hpp"
+#include "CreateDoorsCommand.hpp"
+#include "CreateWindowsCommand.hpp"
+#include "CreateRoofsCommand.hpp"
+#include "CreateBeamsCommand.hpp"
+#include "CreateShellsCommand.hpp"
+#include "QuantityCommands.hpp"
 #include "AttributeCommands.hpp"
 #include "TeamworkCommands.hpp"
 #include "IssueCommands.hpp"
@@ -27,6 +34,7 @@
 #include "MigrationHelper.hpp"
 #include "NavigatorCommands.hpp"
 #include "RevisionCommands.hpp"
+#include "CreateSectionsCommand.hpp"
 
 template <typename CommandType>
 GSErrCode RegisterCommand (CommandGroup& group, const GS::UniString& version, const GS::UniString& description)
@@ -288,7 +296,60 @@ GSErrCode Initialize (void)
             elementCommands, "1.2.5",
             "Creates Label elements based on the given parameters."
         );
+        err |= RegisterCommand<CreateWallsCommand> (
+            elementCommands, "1.0.0",
+            "Creates Wall elements based on the given parameters."
+        );
+        err |= RegisterCommand<CreateDoorsCommand> (
+            elementCommands, "1.3.0",
+            "Creates Door elements in walls based on the given parameters."
+        );
+        err |= RegisterCommand<CreateWindowsCommand> (
+            elementCommands, "1.3.0",
+            "Creates Window elements in walls based on the given parameters."
+        );
+        err |= RegisterCommand<CreateRoofsCommand> (
+            elementCommands, "1.3.0",
+            "Creates Roof elements (single-plane or multi-plane) based on the given parameters."
+        );
+        err |= RegisterCommand<CreateBeamsCommand> (
+            elementCommands, "1.3.0",
+            "Creates Beam elements (vigas/cerchas) based on the given parameters."
+        );
+        err |= RegisterCommand<CreateShellsCommand> (
+            elementCommands, "1.3.0",
+            "Creates Shell elements (hojalateria/superficies complejas) based on the given parameters."
+        );
         AddCommandGroup (elementCommands);
+    }
+
+    { // Quantity Commands (BIM Takeoff)
+        CommandGroup quantityCommands ("Quantity Commands");
+        err |= RegisterCommand<GetElementQuantitiesCommand> (
+            quantityCommands, "1.3.0",
+            "Gets quantities (area, volume, perimeter) of the given elements."
+        );
+        err |= RegisterCommand<GetWallQuantitiesCommand> (
+            quantityCommands, "1.3.0",
+            "Gets detailed quantities of wall elements including gross/net areas, volumes, and openings."
+        );
+        err |= RegisterCommand<GetSlabQuantitiesCommand> (
+            quantityCommands, "1.3.0",
+            "Gets detailed quantities of slab elements including areas, volumes, and perimeters."
+        );
+        err |= RegisterCommand<GetRoofQuantitiesCommand> (
+            quantityCommands, "1.3.0",
+            "Gets detailed quantities of roof elements including surface area, projected area, and volumes."
+        );
+        err |= RegisterCommand<GetMaterialTakeoffCommand> (
+            quantityCommands, "1.3.0",
+            "Gets material quantities grouped by building material or composite."
+        );
+        err |= RegisterCommand<GetBuildingTotalsCommand> (
+            quantityCommands, "1.3.0",
+            "Gets a summary of all building quantities including totals by element type and floor."
+        );
+        AddCommandGroup (quantityCommands);
     }
 
     { // Favorites Commands
@@ -453,6 +514,14 @@ GSErrCode Initialize (void)
         err |= RegisterCommand<GetView2DTransformationsCommand> (
             navigatorCommands, "1.1.7",
             "Get zoom and rotation of 2D views"
+        );
+        err |= RegisterCommand<CreateSectionsCommand> (
+            navigatorCommands, "1.3.1",
+            "Creates Section (CutPlane) elements for creating section views in the project."
+        );
+        err |= RegisterCommand<CreateElevationsCommand> (
+            navigatorCommands, "1.3.1",
+            "Creates Elevation elements for creating elevation views in the project."
         );
         AddCommandGroup (navigatorCommands);
     }

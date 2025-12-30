@@ -1,0 +1,9 @@
+/* *****************************************************************************
+// Resource description for the Communication Client Add-On
+// ****************************************************************************/
+
+#include "DGDefs.h"
+
+#include "Communication_ClientFix.grc.rc2"
+
+1		ICON    LOADONCALL MOVEABLE IMPURE  ACAP.ico

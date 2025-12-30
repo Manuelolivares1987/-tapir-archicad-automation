@@ -1,0 +1,10 @@
+/* *****************************************************************************
+// Resource description for the Interface Functions Add-On
+// ****************************************************************************/
+
+#include "DGDefs.h"
+
+#include "Interface_FunctionsFix.grc.rc2"
+
+
+1	ICON	LOADONCALL MOVEABLE IMPURE  ACAP.ico

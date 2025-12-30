@@ -1,0 +1,7 @@
+/* *****************************************************************************
+// Resource description
+// ****************************************************************************/
+
+#include "Browser_ControlFix.grc.rc2"
+
+1	ICON    LOADONCALL MOVEABLE IMPURE  ACAP.ico

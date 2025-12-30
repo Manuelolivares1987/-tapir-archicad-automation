@@ -1,0 +1,9 @@
+/* *****************************************************************************
+// Resource description for the Panel Test Add-On
+// ****************************************************************************/
+
+#include "DGDefs.h"
+
+#include "Panel_TestFix.grc.rc2"
+
+1	ICON    LOADONCALL MOVEABLE IMPURE  ACAP.ICO

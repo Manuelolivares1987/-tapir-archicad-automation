@@ -1,0 +1,7 @@
+/* *****************************************************************************
+// Resource description for the Opening Test Add-On
+// ****************************************************************************/
+
+#include "Opening_TestFix.grc.rc2"
+
+1	ICON	LOADONCALL MOVEABLE IMPURE  ACAP.ico

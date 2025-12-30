@@ -1,0 +1,7 @@
+/* *****************************************************************************
+// Resource description for the SkeletonDrawing_Test Add-On
+// ****************************************************************************/
+
+#include "SkeletonDrawing_TestFix.grc.rc2"
+
+1	ICON    LOADONCALL MOVEABLE IMPURE  ACAP.ico
