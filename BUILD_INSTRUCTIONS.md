@@ -1,94 +1,94 @@
-# Instrucciones de Compilacion - Tapir Archicad Automation
+# Compilation Instructions - Tapir Archicad Automation
 
-## Requisitos
+## Requirements
 
-### Add-On de Archicad (C++)
-- Visual Studio 2026 con toolset v142
+### Archicad Add-On (C++)
+- Visual Studio 2022 with v142 toolset
 - CMake 3.17+
 - Ninja build system
 
-### Plugin de Grasshopper (C#)
-- .NET SDK 7.0+ (descargar de https://dotnet.microsoft.com/download/dotnet/7.0)
+### Grasshopper Plugin (C#)
+- .NET SDK 7.0+ (download from https://dotnet.microsoft.com/download/dotnet/7.0)
 
 ---
 
-## Compilacion del Add-On de Archicad
+## Compiling the Archicad Add-On
 
-### Opcion 1: Usar Developer Command Prompt
+### Option 1: Use Developer Command Prompt
 
-1. Abre **"Developer Command Prompt for VS 2026"** desde el menu Inicio
-2. Ejecuta:
+1. Open **"Developer Command Prompt for VS 2022"** from the Start menu
+2. Run:
    ```batch
-   cd "C:\Users\Manuel Olivares\tapir-build\tapir-archicad-automation\archicad-addon\Build"
+   cd "<your-tapir-archicad-automation-path>\archicad-addon\Build"
    ninja
    ```
 
-### Opcion 2: Usar el script de compilacion
+### Option 2: Use the compilation script
 
-1. Abre **"Developer Command Prompt for VS 2026"**
-2. Ejecuta:
+1. Open **"Developer Command Prompt for VS 2022"**
+2. Run:
    ```batch
-   cd "C:\Users\Manuel Olivares\tapir-build\tapir-archicad-automation\archicad-addon"
+   cd "<your-tapir-archicad-automation-path>\archicad-addon"
    rebuild_addon.bat
    ```
 
-### Archivo de salida
+### Output file
 - `archicad-addon\Build\TapirAddOn_AC28_Win.apx`
 
-### Instalacion en Archicad
-Copia el archivo `.apx` a:
+### Installation in Archicad
+Copy the `.apx` file to:
 ```
 C:\Program Files\Graphisoft\Archicad 28\Add-Ons
 ```
 
 ---
 
-## Compilacion del Plugin de Grasshopper
+## Compiling the Grasshopper Plugin
 
-### Desde cualquier terminal:
+### From any terminal:
 ```batch
-cd "C:\Users\Manuel Olivares\tapir-build\tapir-archicad-automation\grasshopper-plugin"
+cd "<your-tapir-archicad-automation-path>\grasshopper-plugin"
 dotnet build TapirGrasshopperPlugin.sln --configuration Release
 ```
 
-### Archivo de salida
+### Output file
 - `grasshopper-plugin\TapirGrasshopperPlugin\bin\Release\net48\TapirGrasshopperPlugin.gha`
 
-### Instalacion en Grasshopper
-Copia el archivo `.gha` a:
+### Installation in Grasshopper
+Copy the `.gha` file to:
 ```
 %APPDATA%\Grasshopper\Libraries
 ```
 
 ---
 
-## Nuevos Comandos Implementados
+## New Implemented Commands
 
-### Creacion de Elementos
-- `CreateDoors` - Crear puertas en muros
-- `CreateWindows` - Crear ventanas en muros
-- `CreateRoofs` - Crear techos (planos y multi-plano)
-- `CreateBeams` - Crear vigas/cerchas
-- `CreateShells` - Crear elementos tipo shell (hojalateria)
+### Element Creation
+- `CreateDoors` - Create doors in walls
+- `CreateWindows` - Create windows in walls
+- `CreateRoofs` - Create roofs (single-plane and multi-plane)
+- `CreateBeams` - Create beams/trusses
+- `CreateShells` - Create shell type elements
 
-### Extraccion de Cantidades
-- `GetBuildingTotals` - Resumen total del edificio
-- `GetWallQuantities` - Cantidades detalladas de muros
-- `GetSlabQuantities` - Cantidades de losas
-- `GetRoofQuantities` - Cantidades de techos
-- `GetMaterialTakeoff` - Cubicacion de materiales
-- `GetElementQuantities` - Cantidades genericas por elemento
+### Quantity Extraction
+- `GetBuildingTotals` - Total building summary
+- `GetWallQuantities` - Detailed wall quantities
+- `GetSlabQuantities` - Slab quantities
+- `GetRoofQuantities` - Roof quantities
+- `GetMaterialTakeoff` - Material takeoff
+- `GetElementQuantities` - Generic quantities by element
 
 ---
 
-## Uso de Scripts Python
+## Using Python Scripts
 
-Los scripts de ejemplo estan en `archicad-addon\Examples\`:
+Example scripts are in `archicad-addon\Examples\`:
 
 ```bash
 cd archicad-addon\Examples
-python get_building_quantities.py      # Resumen del edificio
-python get_wall_quantities_detailed.py # Cantidades de muros
-python get_material_takeoff.py         # Cubicacion de materiales
-python export_quantities_to_csv.py     # Exportar a CSV para Excel
+python get_building_quantities.py      # Building summary
+python get_wall_quantities_detailed.py # Wall quantities
+python get_material_takeoff.py         # Material takeoff
+python export_quantities_to_csv.py     # Export quantities to CSV for Excel
 ```
