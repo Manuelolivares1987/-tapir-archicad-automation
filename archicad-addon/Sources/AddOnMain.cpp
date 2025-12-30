@@ -187,6 +187,10 @@ GSErrCode Initialize (void)
             projectCommands, "1.1.6",
             "Gets the project location details."
         );
+        err |= RegisterCommand<IFCFileOperationCommand> (
+            projectCommands, "1.2.6",
+            "Executes an IFC file operation."
+        );
         AddCommandGroup (projectCommands);
     }
 
@@ -296,6 +300,14 @@ GSErrCode Initialize (void)
             elementCommands, "1.2.5",
             "Creates Label elements based on the given parameters."
         );
+        err |= RegisterCommand<GetElementPreviewImageCommand> (
+            elementCommands, "1.2.7",
+            "Returns the preview image of the given element."
+        );
+        err |= RegisterCommand<GetRoomImageCommand> (
+            elementCommands, "1.2.7",
+            "Returns the room image of the given zone."
+        );
         err |= RegisterCommand<CreateWallsCommand> (
             elementCommands, "1.0.0",
             "Creates Wall elements based on the given parameters."
@@ -357,6 +369,10 @@ GSErrCode Initialize (void)
         err |= RegisterCommand<GetFavoritesByTypeCommand> (
             favoritesCommands, "1.2.2",
             "Returns a list of the names of all favorites with the given element type"
+        );
+        err |= RegisterCommand<GetFavoritePreviewImageCommand> (
+            favoritesCommands, "1.2.7",
+            "Returns the preview image of the given favorite."
         );
         err |= RegisterCommand<ApplyFavoritesToElementDefaultsCommand> (
             favoritesCommands, "1.1.2",
